@@ -1,5 +1,5 @@
 # Indicaí
 
-Site publicado: https://indicaipwa.github.io/indicai/
+Site publicado: https://appindicai.github.io/
 
 Todos os direitos reservados. Veja LICENSE.
