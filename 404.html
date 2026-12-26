@@ -17,34 +17,238 @@
       // Aplica o tema salvo antes de desenhar, sem piscar.
       try { var t = localStorage.getItem('indicai:tema'); if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'; if (t) document.documentElement.dataset.tema = t } catch (e) {}
     </script>
-    <style>#abertura{z-index:9999;background:radial-gradient(120% 80% at 50% 38%,#1a1f3d 0%,#0b0f19 60%);flex-direction:column;justify-content:center;align-items:center;gap:18px;font-family:Inter Variable,system-ui,-apple-system,Segoe UI,sans-serif;transition:opacity .45s,transform .45s;display:flex;position:fixed;inset:0;overflow:hidden}:root[data-tema=claro] #abertura{background:radial-gradient(120% 80% at 50% 38%,#fff 0%,#eceef6 60%)}#abertura.saindo{opacity:0;pointer-events:none;transform:scale(1.06)}#abertura .ab-estrela{width:112px;height:112px;position:relative}#abertura .ab-estrela img{border-radius:28px;width:100%;height:100%;animation:.9s cubic-bezier(.2,1.4,.4,1) both ab-entra,2.4s ease-in-out .9s infinite ab-flutua;position:relative;box-shadow:0 18px 50px -12px #8b5cf68c}#abertura .ab-anel{opacity:0;border:2px solid #c084fcb3;border-radius:34px;animation:1.6s ease-out .35s infinite ab-anel;position:absolute;inset:-6px}#abertura .ab-brilho{pointer-events:none;border-radius:28px;position:absolute;inset:0;overflow:hidden}#abertura .ab-brilho:after{content:"";background:linear-gradient(100deg,#0000,#ffffff73,#0000);width:40%;animation:1s ease-in-out .75s both ab-brilho;position:absolute;top:-20%;bottom:-20%;left:-60%;transform:skew(-18deg)}#abertura .ab-nome{letter-spacing:-.02em;font-size:44px;font-weight:650;line-height:1;display:flex}#abertura .ab-nome span{animation:.55s cubic-bezier(.2,1.3,.4,1) both ab-letra;display:inline-block}#abertura .ab-frase{letter-spacing:.28em;text-transform:uppercase;color:#94a3b8;font-size:13px;animation:.6s ease-out 1.05s both ab-frase}@keyframes ab-entra{0%{opacity:0;filter:blur(6px);transform:scale(.35)rotate(-35deg)}to{opacity:1;filter:none;transform:none}}@keyframes ab-flutua{50%{transform:translateY(-5px)}}@keyframes ab-anel{0%{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.45)}}@keyframes ab-brilho{0%{left:-60%}to{left:130%}}@keyframes ab-letra{0%{opacity:0;transform:translateY(22px)scale(.8)}to{opacity:1;transform:none}}@keyframes ab-frase{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#abertura *,#abertura :after{opacity:1;animation:none!important}}</style>
-    <script type="module" crossorigin src="/indicai/assets/index-CmQUC8ay.js"></script>
-    <link rel="stylesheet" crossorigin href="/indicai/assets/index-Bd8VCsxk.css">
+    <style>#abertura{z-index:9999;background:radial-gradient(120% 80% at 50% 38%,#1a1f3d 0%,#0b0f19 60%);flex-direction:column;justify-content:center;align-items:center;font-family:Inter Variable,system-ui,-apple-system,Segoe UI,sans-serif;transition:opacity .45s,transform .45s;display:flex;position:fixed;inset:0;overflow:hidden}#abertura.saindo{opacity:0;pointer-events:none;transform:scale(1.06)}#abertura canvas{pointer-events:none;width:100%;height:100%;position:absolute;inset:0}#abertura.pronta canvas{opacity:0;transition:opacity .35s .2s}#abertura .ab-estrela{aspect-ratio:1;width:min(250px,64vw);margin-bottom:-14px;position:relative}#abertura .ab-estrela img{opacity:0;width:100%;height:100%;display:block}#abertura.pronta .ab-estrela img{opacity:1;transition:opacity .3s;animation:.7s ease-out .2s ab-pulsa}#abertura .ab-anel{opacity:0;background:radial-gradient(circle,#0000 52%,#c084fc8c 64%,#0000 71%);border-radius:50%;position:absolute;inset:12%}#abertura.pronta .ab-anel{animation:.9s ease-out .1s ab-anel}#abertura .ab-nome{letter-spacing:-.02em;font-size:44px;font-weight:650;line-height:1;display:flex;position:relative}#abertura .ab-nome span,#abertura .ab-frase{opacity:0}#abertura.nome .ab-nome span{animation:.5s cubic-bezier(.2,1.3,.4,1) both ab-letra}#abertura .ab-frase{letter-spacing:.28em;text-transform:uppercase;color:#94a3b8;margin-top:18px;font-size:13px;position:relative}#abertura.nome .ab-frase{animation:.5s ease-out .5s both ab-frase}#abertura.parada .ab-estrela img,#abertura.parada .ab-nome span,#abertura.parada .ab-frase{opacity:1;transition:none;animation:none}#abertura.parada .ab-anel{animation:none}@keyframes ab-pulsa{40%{transform:scale(1.08)}}@keyframes ab-anel{0%{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(2)}}@keyframes ab-letra{0%{opacity:0;transform:translateY(22px)scale(.8)}to{opacity:1;transform:none}}@keyframes ab-frase{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}</style>
+    <script type="module" crossorigin src="/indicai/assets/index-CkKdeM9U.js"></script>
+    <link rel="stylesheet" crossorigin href="/indicai/assets/index-BmYEvWbT.css">
   <link rel="manifest" href="/indicai/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/indicai/registerSW.js"></script></head>
   <body>
     <div id="abertura" role="presentation" aria-hidden="true">
+      <canvas></canvas>
       <div class="ab-estrela">
         <span class="ab-anel"></span>
-        <img src="/indicai/logo/estrela.webp" alt="" />
-        <span class="ab-brilho"></span>
+        <img src="/indicai/logo/estrela-abertura.webp" alt="" />
       </div>
-      <div class="ab-nome"><span style="color:#f5a65b;animation-delay:0.45s">i</span><span style="color:#dc96a8;animation-delay:0.52s">n</span><span style="color:#c386f4;animation-delay:0.59s">d</span><span style="color:#88bee5;animation-delay:0.66s">i</span><span style="color:#67e0d8;animation-delay:0.73s">c</span><span style="color:#a1c87b;animation-delay:0.80s">a</span><span style="color:#f59e0b;animation-delay:0.87s">í</span></div>
+      <div class="ab-nome"><span style="color:#f5a65b;animation-delay:0.00s">i</span><span style="color:#dc96a8;animation-delay:0.06s">n</span><span style="color:#c386f4;animation-delay:0.12s">d</span><span style="color:#88bee5;animation-delay:0.18s">i</span><span style="color:#67e0d8;animation-delay:0.24s">c</span><span style="color:#a1c87b;animation-delay:0.30s">a</span><span style="color:#f59e0b;animation-delay:0.36s">í</span></div>
       <p class="ab-frase">livros · filmes · séries</p>
     </div>
     <script>
       // A abertura completa aparece na primeira vez da sessão; nas outras (recarregar a página), só um instante.
+      // Tocar na tela pula a animação.
       ;(function () {
-        var el = document.getElementById('abertura'), inicio = Date.now(), minimo = 1700
-        try { if (sessionStorage.getItem('indicai:abriu')) minimo = 350; sessionStorage.setItem('indicai:abriu', '1') } catch (e) {}
-        var feito = false
-        window.__fecharAbertura = function () {
-          if (feito) return; feito = true
-          setTimeout(function () {
-            el.classList.add('saindo')
-            setTimeout(function () { el.remove() }, 500)
-          }, Math.max(0, minimo - (Date.now() - inicio)))
+        var el = document.getElementById('abertura'), img = el.querySelector('img'), tela = el.querySelector('canvas')
+        var ctx = tela.getContext && tela.getContext('2d')
+        var parada = !ctx || matchMedia('(prefers-reduced-motion: reduce)').matches
+        try { if (sessionStorage.getItem('indicai:abriu')) parada = true; sessionStorage.setItem('indicai:abriu', '1') } catch (e) {}
+
+        // ----- Quando sair: o app já está pronto E a animação já terminou -----
+        var appPronto = false, animacaoPronta = false, saiu = false
+        function sair() {
+          if (saiu) return; saiu = true
+          el.classList.add('saindo')
+          setTimeout(function () { el.remove() }, 500)
         }
-        setTimeout(window.__fecharAbertura, 6000) // nunca prende a pessoa se algo falhar
+        function talvezSair() { if (appPronto && animacaoPronta) sair() }
+        window.__fecharAbertura = function () { appPronto = true; talvezSair() }
+        setTimeout(sair, 8000) // nunca prende a pessoa se algo falhar
+        function terminar(espera) { setTimeout(function () { animacaoPronta = true; talvezSair() }, espera) }
+
+        if (parada) { el.classList.add('parada'); terminar(350); return }
+
+        // ----- O caminho da fita. Medidas da logo original: centro em (0,0), pontas a 221 -----
+        var RAIO = 221, MEIA = 35, PASSO = 6, DURACAO = 2100
+        var DPR = Math.min(window.devicePixelRatio || 1, 2)
+        var W, H, escala, cx, cy, partes, entrada, volta, retas, dobras
+        var CORES = [[0, 52, 200, 190], [.1, 78, 135, 200], [.2, 178, 112, 236], [.3, 84, 150, 205], [.4, 62, 212, 195], [.47, 105, 125, 215],
+          [.52, 232, 98, 105], [.6, 250, 202, 58], [.7, 240, 122, 56], [.8, 252, 180, 58], [.87, 232, 100, 98], [.92, 186, 112, 226], [1, 52, 200, 190]]
+        function cor(u, claro) {
+          u = Math.max(0, Math.min(1, u))
+          var i = 1; while (i < CORES.length - 1 && CORES[i][0] < u) i++
+          var a = CORES[i - 1], b = CORES[i], f = (u - a[0]) / (b[0] - a[0]), r = []
+          for (var k = 1; k < 4; k++) { var v = a[k] + (b[k] - a[k]) * f; r.push(Math.round(claro > 1 ? v + (255 - v) * (claro - 1) : v * claro)) }
+          return 'rgb(' + r + ')'
+        }
+        function ponta(i) { var a = (-90 + 72 * i) * Math.PI / 180; return { x: RAIO * Math.cos(a), y: RAIO * Math.sin(a), a: a } }
+        function vale(i) { var a = (-54 + 72 * i) * Math.PI / 180; return { x: 95 * Math.cos(a), y: 95 * Math.sin(a) } }
+        function meio(a, b, f) { return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f } }
+        // Pontos a cada PASSO de distância, com a direção "para fora" (nx, ny).
+        function amostrar(f, n, inicio) {
+          var bruto = [], i, d = 0
+          for (i = 0; i <= n; i++) { var p = f(i / n); if (i) d += Math.hypot(p.x - bruto[i - 1].x, p.y - bruto[i - 1].y); p.d = d; bruto.push(p) }
+          var q = Math.ceil(d / PASSO), pts = [], j = 0
+          for (i = 0; i <= q; i++) {
+            var alvo = d * i / q
+            while (j < n - 1 && bruto[j + 1].d < alvo) j++
+            var a = bruto[j], b = bruto[j + 1], t = (alvo - a.d) / (b.d - a.d || 1)
+            pts.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, s: inicio + alvo })
+          }
+          pts.forEach(function (p, k) {
+            var a = pts[Math.max(0, k - 1)], b = pts[Math.min(q, k + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1
+            p.nx = (b.y - a.y) / l * MEIA; p.ny = -(b.x - a.x) / l * MEIA; p.brilho = 0
+          })
+          pts.fim = inicio + d
+          return pts
+        }
+        // Perto da ponta a fita é cortada na dobra, como na logo.
+        function dobrar(pts, p, noInicio) {
+          var c = 47, tx = -Math.sin(p.a) * c, ty = Math.cos(p.a) * c
+          if (!noInicio) { tx = -tx; ty = -ty }
+          pts.forEach(function (q) {
+            var d = noInicio ? q.s - pts[0].s : pts.fim - q.s, f = Math.max(0, 1 - d / 62); f = f * f * (3 - 2 * f)
+            q.nx += (tx - q.nx) * f; q.ny += (ty - q.ny) * f; q.brilho = Math.max(q.brilho, f)
+          })
+        }
+        function montar() {
+          W = el.clientWidth; H = el.clientHeight
+          tela.width = W * DPR; tela.height = H * DPR
+          var r = el.querySelector('.ab-estrela'), larg = r.offsetWidth
+          escala = larg / 580; cx = r.offsetLeft + larg / 2; cy = r.offsetTop + larg / 2
+          // Entrada: ondas que sobem de fora da tela até a ponta de baixo, à esquerda.
+          var p0 = ponta(3), fundo = (H - cy) / escala - p0.y + 120
+          var amp = Math.min(W * .36 / escala, 330), onda = Math.max(560, fundo / 1.6)
+          partes = [amostrar(function (t) {
+            var u = fundo * (1 - t), e = Math.min(1, u / 420); e = e * e * (3 - 2 * e)
+            return { x: p0.x + (-p0.x) * e - Math.sin(u / onda * 2 * Math.PI) * amp * e - u * .3 * (1 - e), y: p0.y + u }
+          }, 500, 0)]
+          entrada = partes[0].fim
+          for (var i = 0; i < 5; i++) {
+            ;(function (a, b, c) {
+              var m = meio(a, c, .74), n = meio(b, c, .74)
+              var pts = amostrar(function (t) {
+                if (t < .3) return meio(a, m, t / .3)
+                if (t > .7) return meio(n, b, (t - .7) / .3)
+                var k = (t - .3) / .4; return meio(meio(m, c, k), meio(c, n, k), k)
+              }, 240, partes[partes.length - 1].fim)
+              // Na 1ª ponta a fita passa reta e só se dobra no final, quando a cauda chega.
+              if (!i) { retas = pts.map(function (q) { return { nx: q.nx, ny: q.ny } }) }
+              dobrar(pts, a, true)
+              if (!i) { dobras = pts.map(function (q) { return { nx: q.nx, ny: q.ny, brilho: q.brilho } }) }
+              dobrar(pts, b, false)
+              partes.push(pts)
+            })(ponta(3 + i), ponta(4 + i), vale(3 + i))
+          }
+          volta = partes[5].fim - entrada
+          aux.width = tela.width; aux.height = tela.height
+          l1.width = Math.ceil(W / 2); l1.height = Math.ceil(H / 2)
+          l3.width = Math.ceil(W / 4); l3.height = Math.ceil(H / 4)
+          l2.width = Math.ceil(W / 8); l2.height = Math.ceil(H / 8)
+        }
+        var aux = document.createElement('canvas'), l1 = aux.cloneNode(), l2 = aux.cloneNode(), l3 = aux.cloneNode()
+        var actx = aux.getContext('2d'), c1 = l1.getContext('2d'), c2 = l2.getContext('2d'), c3 = l3.getContext('2d')
+        function entre(a, b, s) {
+          var f = (s - a.s) / (b.s - a.s || 1), r = { s: s }
+          ;['x', 'y', 'nx', 'ny', 'brilho'].forEach(function (k) { r[k] = a[k] + (b[k] - a[k]) * f })
+          return r
+        }
+        function naTela(c) { c.setTransform(DPR * escala, 0, 0, DPR * escala, cx * DPR, cy * DPR) }
+
+        // Um trecho da fita entre as distâncias "de" e "ate", desenhado à parte para ficar translúcido por igual.
+        function desenharParte(pts, de, ate, cauda) {
+          var v = [], i, a, b
+          for (i = 0; i < pts.length; i++) {
+            var p = pts[i], ant = pts[i - 1]
+            if (ant && ant.s < de && p.s > de) v.push(entre(ant, p, de))
+            if (p.s >= de && p.s <= ate) v.push(p)
+            if (ant && ant.s < ate && p.s > ate) v.push(entre(ant, p, ate))
+          }
+          if (v.length < 2) return
+          var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
+          v.forEach(function (p) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y) })
+          var k = DPR * escala, bx = Math.max(0, Math.floor((x0 - 60) * k + cx * DPR)), by = Math.max(0, Math.floor((y0 - 60) * k + cy * DPR))
+          var bw = Math.min(aux.width, Math.ceil((x1 + 60) * k + cx * DPR)) - bx, bh = Math.min(aux.height, Math.ceil((y1 + 60) * k + cy * DPR)) - by
+          if (bw < 1 || bh < 1) return
+          actx.setTransform(1, 0, 0, 1, 0, 0); actx.clearRect(bx, by, bw, bh); naTela(actx)
+          actx.lineCap = 'round'
+          for (i = 1; i < v.length; i++) { // película
+            a = v[i - 1]; b = v[i]
+            actx.fillStyle = actx.strokeStyle = cor((a.s - cauda) / volta, .76 + .2 * a.brilho); actx.lineWidth = 1
+            actx.beginPath(); actx.moveTo(a.x + a.nx, a.y + a.ny); actx.lineTo(b.x + b.nx, b.y + b.ny)
+            actx.lineTo(b.x - b.nx, b.y - b.ny); actx.lineTo(a.x - a.nx, a.y - a.ny); actx.closePath(); actx.fill(); actx.stroke()
+          }
+          // furinhos: presos à fita, andam junto com ela
+          actx.fillStyle = 'rgba(12,14,34,.85)'
+          for (var n = Math.ceil((v[0].s - cauda) / 21); n * 21 + cauda < v[v.length - 1].s; n++) {
+            var s = n * 21 + cauda
+            for (i = 1; i < v.length - 1 && v[i].s < s; i++);
+            var h = entre(v[i - 1], v[i], s)
+            if (s - pts[0].s < 12 && pts !== partes[0] || pts.fim - s < 12) continue
+            var l = Math.hypot(h.nx, h.ny) || 1
+            actx.save(); actx.translate(h.x + h.nx * .7, h.y + h.ny * .7); actx.transform(-h.ny / l, h.nx / l, h.nx / l, h.ny / l, 0, 0)
+            actx.fillRect(-5.5, -5, 11, 10); actx.restore()
+          }
+          for (var lado = -1; lado < 2; lado += 2) for (i = 1; i < v.length; i++) { // bordas acesas
+            a = v[i - 1]; b = v[i]
+            actx.strokeStyle = cor((a.s - cauda) / volta, 1.35); actx.lineWidth = lado < 0 ? 5 : 3
+            actx.beginPath(); actx.moveTo(a.x + a.nx * lado, a.y + a.ny * lado); actx.lineTo(b.x + b.nx * lado, b.y + b.ny * lado); actx.stroke()
+          }
+          ctx.globalAlpha = .86; ctx.drawImage(aux, bx, by, bw, bh, bx, by, bw, bh); ctx.globalAlpha = 1
+        }
+
+        var faiscas = []
+        function quadro(prog) {
+          var cabeca = prog * (entrada + volta), cauda = cabeca - volta
+          var dobra = Math.max(0, 1 - (entrada - cauda) / 80); dobra = dobra * dobra * (3 - 2 * dobra)
+          for (var j = 0; j < 14; j++) {
+            var q = partes[1][j], r0 = retas[j], r1 = dobras[j]
+            q.nx = r0.nx + (r1.nx - r0.nx) * dobra; q.ny = r0.ny + (r1.ny - r0.ny) * dobra; q.brilho = r1.brilho * dobra
+          }
+          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, tela.width, tela.height)
+          partes.forEach(function (p) { if (p[0].s < cabeca && p.fim > cauda) desenharParte(p, Math.max(cauda, p[0].s), Math.min(cabeca, p.fim), cauda) })
+          // brilho de neon: a própria fita, reduzida e ampliada (bem mais leve que um desfoque)
+          c1.clearRect(0, 0, l1.width, l1.height); c1.drawImage(tela, 0, 0, l1.width, l1.height)
+          c2.clearRect(0, 0, l2.width, l2.height); c3.clearRect(0, 0, l3.width, l3.height); c3.drawImage(l1, 0, 0, l3.width, l3.height)
+          c2.drawImage(l3, 0, 0, l2.width, l2.height)
+          ctx.globalCompositeOperation = 'destination-over'; ctx.globalAlpha = .24
+          for (j = 0; j < 4; j++) ctx.drawImage(l2, (j % 2 - .5) * 11 * DPR, ((j >> 1) - .5) * 11 * DPR, tela.width, tela.height)
+          // luz na cabeça da fita e faíscas que ela solta
+          ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 1; naTela(ctx)
+          var parte = partes.filter(function (p) { return p.fim >= cabeca })[0] || partes[5]
+          var c = parte[Math.min(parte.length - 1, Math.max(0, Math.round((cabeca - parte[0].s) / (parte.fim - parte[0].s) * (parte.length - 1))))]
+          var forca = Math.min(1, (1 - prog) * 12)
+          if (forca > 0) {
+            var g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 95)
+            g.addColorStop(0, 'rgba(255,255,255,' + .75 * forca + ')'); g.addColorStop(.3, 'rgba(190,240,255,' + .28 * forca + ')'); g.addColorStop(1, 'rgba(150,200,255,0)')
+            ctx.fillStyle = g; ctx.fillRect(c.x - 95, c.y - 95, 190, 190)
+            if (faiscas.length < 60) { var z = Math.random() * 6.28; faiscas.push({ x: c.x, y: c.y, vx: Math.cos(z) * 1.6, vy: Math.sin(z) * 1.6, v: 1, r: 2 + Math.random() * 3 }) }
+          }
+          faiscas = faiscas.filter(function (f) {
+            f.x += f.vx; f.y += f.vy; f.v -= .03
+            if (f.v <= 0) return false
+            ctx.fillStyle = 'rgba(215,235,255,' + f.v * .8 + ')'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * f.v, 0, 6.3); ctx.fill()
+            return true
+          })
+          ctx.globalCompositeOperation = 'source-over'
+        }
+
+        var tempo = 0, antes = 0, comeco = 0, nq = 0, lentos = 0, acabou = false
+        function suave(t) { return 1 - Math.pow(1 - t, 1.35) } // chega desacelerando
+        function fim() {
+          if (acabou) return; acabou = true
+          el.classList.add('nome')
+          // Só troca pelo desenho da logo quando a imagem já chegou.
+          function trocar() { el.classList.add('pronta'); terminar(850) }
+          if (img.complete) trocar(); else { img.onload = trocar; img.onerror = function () { terminar(850) } }
+        }
+        function passo(agora) {
+          if (saiu || acabou) return
+          // Se o aparelho engasgar carregando o app, a fita espera em vez de pular.
+          var dif = antes ? agora - antes : 0; antes = agora
+          tempo += Math.min(64, dif)
+          // Aparelho lento: desenha com menos pontos; se nem assim, encerra logo.
+          comeco = comeco || agora; nq++
+          if (nq > 6 && dif > 30 && ++lentos === 5 && DPR > 1) { DPR = 1; montar() }
+          var t = agora - comeco > 3200 ? 1 : Math.min(1, tempo / DURACAO)
+          quadro(suave(t))
+          if (t > .92) el.classList.add('nome')
+          if (t < 1) requestAnimationFrame(passo); else fim()
+        }
+        el.addEventListener('pointerdown', function () {
+          animacaoPronta = true
+          if (!acabou) { quadro(1); fim() }
+          talvezSair()
+        })
+        addEventListener('resize', function () { if (!acabou && !saiu) montar() })
+        montar()
+        requestAnimationFrame(passo)
       })()
     </script>
     <div id="root"></div>
